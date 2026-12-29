@@ -110,6 +110,11 @@ def main():
     api_key = os.environ.get("GROQ_API_KEY")
     if not api_key:
         raise SystemExit("خطا: متغیر محیطی GROQ_API_KEY تنظیم نشده است.")
+    # کلید واقعی فقط حروف و عدد انگلیسی دارد
+    if not api_key.isascii():
+        raise SystemExit(
+            "خطا: کلید API درست نیست. جای «کلید_خودتان» را با کلید واقعی Groq بگذارید."
+        )
 
     # پیام را از خط فرمان می‌گیریم؛ اگر نبود، از ورودی می‌خوانیم
     if len(sys.argv) > 1:
